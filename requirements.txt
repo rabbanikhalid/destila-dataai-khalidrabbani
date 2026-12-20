@@ -1,0 +1,4 @@
+networkx>=3.2,<4
+pypdf>=5,<7
+openai>=1.68,<3
+pytest>=8,<9

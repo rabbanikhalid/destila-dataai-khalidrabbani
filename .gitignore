@@ -1,0 +1,19 @@
+# Private assessment data and local secrets
+/data/
+.env
+
+# Python generated files
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/factorykg.sqlite3
+/graph.json
+
+# Frontend generated files
+/frontend/node_modules/
+/frontend/dist/
+
+# Personal submission materials are uploaded separately
+/Destila_DataAI_KhalidRabbani_20261220/
+/submission_template/

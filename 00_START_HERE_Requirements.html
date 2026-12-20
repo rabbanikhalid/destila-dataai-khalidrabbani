@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Destila take-home · Data &amp; AI Engineer</title>
+<style>
+:root{--brand:#C45C26;--brand-h:#A84B1F;--brand-soft:#F2DBCC;--tan:#D4A574;--canvas:#F7F7F5;--s1:#FFFFFF;--s2:#F0F0F0;--s3:#E7E5E4;--inv:#1A1A1A;--ink:#1A1A1A;--muted:#6B6B6B;--subtle:#9A9A9A;--hair:rgba(26,26,26,.08);--hair2:rgba(26,26,26,.16);--ok:#3D7A3D;--warn:#C49426;
+--ring:0 0 0 1px var(--hair);--card:0 0 0 1px var(--hair),0 1px 2px rgba(26,26,26,.04),0 4px 12px rgba(26,26,26,.04);
+--f:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;--mono:"JetBrains Mono","Cascadia Code",Consolas,"SF Mono",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.6 var(--f);letter-spacing:-.05px;-webkit-font-smoothing:antialiased}
+a{color:var(--brand)}code,.mono{font-family:var(--mono);font-size:.86em}
+code{background:var(--s2);padding:1px 6px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+nav.top{position:sticky;top:0;z-index:10;background:rgba(247,247,245,.86);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--hair)}
+nav.top .wrap{display:flex;align-items:center;gap:22px;height:56px;overflow-x:auto}
+nav.top b{font-weight:650;letter-spacing:-.3px;white-space:nowrap}nav.top b i{font-style:normal;color:var(--brand)}
+nav.top a{color:var(--muted);text-decoration:none;font-size:14px;white-space:nowrap}nav.top a:hover,nav.top a.on{color:var(--ink)}
+header.hero{background:var(--inv);color:#F7F7F5;padding:72px 0 64px;position:relative;overflow:hidden}
+header.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(196,92,38,.45),transparent 65%)}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--tan);font-weight:600}
+h1{font-size:56px;line-height:1.05;letter-spacing:-2.2px;margin:14px 0 18px;font-weight:650;max-width:860px}
+h1 em{font-style:normal;color:var(--brand)}
+.lede{font-size:20px;line-height:1.5;color:#CFCDC9;max-width:760px;margin:0}
+.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px;position:relative;z-index:1}
+.glance div{background:rgba(247,247,245,.06);box-shadow:0 0 0 1px rgba(247,247,245,.1);border-radius:12px;padding:16px 18px}
+.glance small{display:block;color:#A8A6A2;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.glance strong{font-size:20px;letter-spacing:-.4px;font-weight:600}
+section{padding:72px 0 8px}
+h2{font-size:36px;letter-spacing:-1.2px;line-height:1.15;margin:6px 0 10px;font-weight:650}
+h3{font-size:20px;letter-spacing:-.4px;margin:0 0 6px;font-weight:600}
+.num{font-family:var(--mono);color:var(--brand);font-size:13px;letter-spacing:.06em}
+.sub{color:var(--muted);font-size:18px;max-width:780px;margin:0 0 28px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--s1);border-radius:14px;box-shadow:var(--card);padding:22px 22px 20px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card .ic{width:36px;height:36px;border-radius:10px;background:var(--brand-soft);color:var(--brand-h);display:grid;place-items:center;font-weight:700;margin-bottom:14px;font-size:15px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--s2);color:var(--muted);margin:0 6px 6px 0}
+.pill.b{background:var(--brand-soft);color:var(--brand-h)}.pill.d{background:var(--inv);color:#F7F7F5}
+.callout{background:var(--brand-soft);border-radius:14px;padding:18px 22px;color:#5a2a10;margin:22px 0}
+.callout b{color:var(--brand-h)}
+.dark{background:var(--inv);color:#F7F7F5;border-radius:18px;padding:30px}
+.dark p{color:#CFCDC9}
+/* flow */
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:8px 0 6px}
+.flow .st{flex:1;min-width:150px;background:var(--s1);box-shadow:var(--card);border-radius:12px;padding:14px 16px;position:relative}
+.flow .st small{color:var(--subtle);font-size:12px;display:block}
+.flow .ar{display:grid;place-items:center;color:var(--brand);font-size:22px;padding:0 8px}
+.flow .st.hl{box-shadow:0 0 0 2px var(--brand),0 4px 14px rgba(196,92,38,.15)}
+/* triples */
+.trip{font-family:var(--mono);font-size:13.5px;background:#0F0F0F;color:#E9E7E3;border-radius:12px;padding:18px 20px;line-height:1.9;overflow-x:auto}
+.trip .n{color:#F2C4A6}.trip .r{color:#9A9A9A}.trip .c{color:#7FB27F}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--s3)}
+td{padding:10px 12px;border-bottom:1px solid var(--s3);vertical-align:top}
+tr:last-child td{border-bottom:0}
+details{background:var(--s1);border-radius:12px;box-shadow:var(--card);margin:0 0 10px}
+summary{cursor:pointer;padding:14px 18px;font-weight:600;display:flex;justify-content:space-between;gap:12px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary span{color:var(--muted);font-weight:400;font-size:14px}
+summary:after{content:"+";color:var(--brand);font-weight:700}details[open] summary:after{content:"−"}
+details .in{padding:0 18px 16px}
+/* tree */
+.tree{font-family:var(--mono);font-size:13.5px;background:var(--s1);box-shadow:var(--card);border-radius:14px;padding:20px 22px;line-height:1.85;white-space:pre;overflow-x:auto}
+.tree .k{color:var(--brand-h);font-weight:600}.tree .m{color:var(--subtle)}
+/* scoring */
+.score{display:grid;grid-template-columns:230px 1fr 54px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--s3)}
+.score:last-child{border-bottom:0}
+.bar{height:10px;background:var(--s2);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.score .pts{font-weight:650;text-align:right;font-variant-numeric:tabular-nums}
+.score small{display:block;color:var(--muted);font-size:13px;line-height:1.4}
+/* questions */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chips button{font:inherit;font-size:13px;border:0;background:var(--s1);box-shadow:var(--ring);padding:6px 12px;border-radius:999px;cursor:pointer;color:var(--muted)}
+.chips button.on{background:var(--inv);color:#F7F7F5;box-shadow:none}
+.q{background:var(--s1);border-radius:14px;box-shadow:var(--card);padding:18px 20px;margin-bottom:12px;display:grid;grid-template-columns:44px 1fr;gap:4px 14px}
+.q .no{grid-row:span 3;width:36px;height:36px;border-radius:10px;background:var(--s2);display:grid;place-items:center;font-weight:650;font-family:var(--mono);font-size:13px}
+.q .qq{font-weight:600;font-size:16.5px;letter-spacing:-.2px}
+.q .aa{color:#3a3a3a;font-size:15px;border-left:3px solid var(--brand);padding:2px 0 2px 12px;margin-top:6px}
+.q .src{color:var(--subtle);font-size:13px;margin-top:4px}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;margin-top:10px}
+.tl:before{content:"";position:absolute;left:8%;right:8%;top:17px;height:2px;background:var(--s3)}
+.tl div{text-align:center;position:relative;padding:0 8px}
+.tl b{display:grid;place-items:center;margin:0 auto 10px;width:36px;height:36px;border-radius:50%;background:var(--s1);box-shadow:0 0 0 2px var(--brand);color:var(--brand-h);font-size:13px;position:relative}
+.tl strong{display:block;font-size:15px}.tl small{color:var(--muted);font-size:13px}
+.do,.dont{border-radius:14px;padding:20px 22px}
+.do{background:#EAF1EA}.dont{background:#F6E7DE}
+.do h3{color:var(--ok)}.dont h3{color:var(--brand-h)}
+.do ul,.dont ul{margin:8px 0 0;padding-left:18px}.do li,.dont li{margin:4px 0;font-size:15px}
+footer{padding:64px 0 80px;color:var(--subtle);font-size:14px}
+@media(max-width:860px){h1{font-size:40px}.glance,.g4,.g3,.g2,.tl{grid-template-columns:1fr 1fr}.score{grid-template-columns:1fr 50px}.score .bar{grid-column:1/-1;order:3}.flow .ar{display:none}.flow{gap:10px}}
+@media print{nav.top{display:none}header.hero{padding:32px 0}section{padding:28px 0 0;break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+<b>Destila <i>·</i> Data &amp; AI take-home</b>
+<a href="#idea">The idea</a><a href="#theory">Theory</a><a href="#gets">What you get</a><a href="#build">What to build</a><a href="#samples">Sample questions</a><a href="#judge">How we judge</a><a href="#submit">How to submit</a><a href="#rules">Rules</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<span class="eyebrow">Destila · Take-home · Data &amp; AI Engineer</span>
+<h1>Teach a <em>small</em> model to think like a supply chain planner.</h1>
+<p class="lede">Build a knowledge graph of a factory from books, ERP tables and WhatsApp messages. Give a small, cheap LLM the right tools to read it. We will ask it 40 questions and see how well, and how fast, it answers.</p>
+<div class="glance">
+<div><small>Time</small><strong>7 days</strong><br><span style="color:#A8A6A2;font-size:13px">about 2 days of focused work</span></div>
+<div><small>Model we test with</small><strong>DeepSeek V4.1 Flash</strong><br><span style="color:#A8A6A2;font-size:13px">and Gemma 4, on Ollama Cloud</span></div>
+<div><small>You hand in</small><strong>Repo + HTML + video</strong><br><span style="color:#A8A6A2;font-size:13px">in one shared folder</span></div>
+<div><small>AI tools</small><strong>Expected</strong><br><span style="color:#A8A6A2;font-size:13px">we judge how you use them</span></div>
+</div>
+</div></header>
+
+<!-- 1 -->
+<section id="idea"><div class="wrap">
+<span class="num">01 · THE IDEA</span>
+<h2>Why we are asking this</h2>
+<p class="sub">A factory's knowledge is scattered: the ERP, Excel sheets, emails, WhatsApp groups and the heads of a few people. Destila pulls it together so that people, and AI agents, can ask a question and get a correct answer with its source.</p>
+<div class="grid g3">
+<div class="card"><div class="ic">1</div><h3>Big models are costly</h3><p>Large LLMs are slow and expensive to run on every question, every day, for every factory.</p></div>
+<div class="card"><div class="ic">2</div><h3>Small models guess</h3><p>A small model left alone makes things up. Given good tools over well-organised knowledge, it looks things up instead.</p></div>
+<div class="card"><div class="ic">3</div><h3>So the layer is the product</h3><p>The ontology, the graph and the tools decide the answer quality. That layer is what you build.</p></div>
+</div>
+<div class="callout"><b>In one line:</b> build the knowledge layer and the tools, so that a small model answers supply chain questions correctly, quickly, with sources, and says “I don't know” when it should.</div>
+</div></section>
+
+<!-- 2 -->
+<section id="theory"><div class="wrap">
+<span class="num">02 · THE THEORY, IN PLAIN WORDS</span>
+<h2>Ontology, knowledge graph, tools</h2>
+<p class="sub">If you know these already, skim. If not, this is all you need to start.</p>
+<div class="grid g3">
+<div class="card"><div class="ic">O</div><h3>Ontology</h3><p>The <b>vocabulary and rules</b> of a domain: what kinds of things exist (<i>classes</i>), how they connect (<i>relations</i>), and what facts they carry (<i>properties</i>). It holds no data itself.</p></div>
+<div class="card"><div class="ic">G</div><h3>Knowledge graph</h3><p>The ontology <b>filled with real things</b>. Every fact is a small three-part sentence, a <i>triple</i>: subject, relation, object.</p></div>
+<div class="card"><div class="ic">T</div><h3>Tools (function calling)</h3><p>Functions the LLM can call, like <code>get_po_status("PO-5054")</code>. The model picks a tool, reads the result, then answers and cites it.</p></div>
+</div>
+<div class="grid g2" style="margin-top:16px">
+<div>
+<h3 style="margin:10px 0">A factory as triples</h3>
+<div class="trip">
+<span class="n">(SO-179)</span> <span class="r">--contains--&gt;</span> <span class="n">(Chimney 90cm BLDC Silver)</span><br>
+<span class="n">(Chimney 90cm BLDC Silver)</span> <span class="r">--made-of--&gt;</span> <span class="n">(Toughened glass 90cm silver)</span><br>
+<span class="n">(PO-5054)</span> <span class="r">--orders--&gt;</span> <span class="n">(Toughened glass 90cm silver)</span><br>
+<span class="n">(PO-5054)</span> <span class="r">--from--&gt;</span> <span class="n">(Sunrise Glass Works)</span><br>
+<span class="n">(PO-5054)</span> <span class="r">--owned-by--&gt;</span> <span class="n">(Rohan Mehta, Buyer)</span><br>
+<span class="n">(Lead time)</span> <span class="r">--defined-in--&gt;</span> <span class="n">(Walden textbook, page N)</span><br>
+<span class="n">(Lead time)</span> <span class="r">--measured-by--&gt;</span> <span class="n">(PO approved → gate date)</span><br>
+<span class="c"># walk it: SO-179 waits on glass → glass is with Sunrise → Rohan owns it</span>
+</div>
+</div>
+<div>
+<h3 style="margin:10px 0">How a question gets answered</h3>
+<div class="flow" style="flex-direction:column;gap:8px">
+<div class="st"><small>1 · Question</small>“Why can't we build SO-179 on 18 Dec?”</div>
+<div class="st hl"><small>2 · Small LLM picks your tool</small><code>why_blocked(so="SO-179", date="2026-12-18")</code></div>
+<div class="st hl"><small>3 · Your tool walks your graph</small>Returns the facts, each with its source</div>
+<div class="st"><small>4 · Answer</small>Short, correct, cited. Or “I don't know: X is missing”.</div>
+</div>
+</div>
+</div>
+<div class="grid g2" style="margin-top:16px">
+<div class="card"><h3>Why a graph beats plain search</h3><p>Questions that need several hops (order → product → part → PO → supplier → person) are hard for text search and natural for a graph.</p></div>
+<div class="card"><h3>The magic: link concepts to facts</h3><p>The book's idea of <i>lead time</i> tied to the exact data fields that measure it, so the model can answer “which supplier is worst, and what does the book say to do?”</p></div>
+</div>
+</div></section>
+
+<!-- 3 -->
+<section id="gets"><div class="wrap">
+<span class="num">03 · WHAT YOU GET</span>
+<h2>Three kinds of data, all in the <code>data/</code> folder</h2>
+<p class="sub">A kitchen appliance factory (chimneys, hobs, induction cookers). Orders start in July 2026; the production plan covers October 2026 to January 2027. “Today” in the data is <b>Tuesday, 15 December 2026</b>. The data is invented, with the patterns any factory has: supplier delays, approval waits, missing dates, split deliveries.</p>
+<div class="grid g3">
+<div class="card"><span class="pill b">data/knowledge/</span><h3>Supply chain knowledge</h3><p>A 525-page textbook, the ERP's own user manual for Inventory, Purchase, Manufacturing and Quality, and a classic on factory work.</p></div>
+<div class="card"><span class="pill b">data/tables/</span><h3>Factory tables (ERP export)</h3><p>14 CSV files: orders, plan, bills of materials, POs, deliveries, quality checks, stock, people.</p></div>
+<div class="card"><span class="pill b">data/messages/</span><h3>Chats and emails</h3><p>28 files: WhatsApp chats, emails and meeting notes, in English and Hinglish (Hindi-English mix). Some facts are <b>only</b> here. Some <b>contradict</b> the tables.</p></div>
+</div>
+
+<h3 style="margin:34px 0 12px">Knowledge sources</h3>
+<div class="card" style="padding:6px 8px"><table>
+<tr><th>File</th><th>What it is</th><th>Licence</th></tr>
+<tr><td><code>knowledge/books/Walden_...pdf</code></td><td>Joe Walden, <i>Introduction to Supply Chain and Operations Management</i>, University of Kansas, 2021. Planning, forecasting, MRP, sourcing, quality, inventory, logistics.</td><td><span class="pill">CC BY 4.0</span></td></tr>
+<tr><td><code>knowledge/odoo-docs/</code></td><td>Odoo 18 user documentation: Inventory, Purchase, Manufacturing, Quality, PLM (157 pages, text). The factory runs on Odoo, so these words match the data.</td><td><span class="pill">CC BY-SA 4.0</span></td></tr>
+<tr><td><code>knowledge/books/Taylor_...txt</code></td><td>Frederick W. Taylor, <i>The Principles of Scientific Management</i>, 1911.</td><td><span class="pill">Public domain</span></td></tr>
+</table></div>
+<p style="color:var(--muted);font-size:14px">Credits: <code>data/knowledge/CREDITS.md</code>. Optional head start on vocabulary: the <a href="https://spec.industrialontologies.org/portal/release/202401/supplychain/SupplyChainOntology.html">IOF Supply Chain Ontology</a> (MIT). Reuse it, extend it or ignore it; tell us which and why.</p>
+
+<h3 style="margin:34px 0 12px">How the factory works (2-minute primer)</h3>
+<div class="flow">
+<div class="st"><small>Customer</small>Sales order</div><div class="ar">→</div>
+<div class="st"><small>Planning</small>Production plan</div><div class="ar">→</div>
+<div class="st"><small>BOM</small>Parts per product</div><div class="ar">→</div>
+<div class="st hl"><small>Procurement</small>Purchase order</div><div class="ar">→</div>
+<div class="st"><small>Supplier</small>Truck at gate</div><div class="ar">→</div>
+<div class="st"><small>Quality</small>IQC pass</div><div class="ar">→</div>
+<div class="st"><small>Stores → line</small>Build</div>
+</div>
+<p style="color:var(--muted);font-size:14px;margin-top:10px">One product needs 15 to 25 parts from many suppliers. If one part is late, the build slips. <b>SO</b> sales order · <b>FG</b> finished good · <b>RM</b> raw material · <b>BOM</b> bill of materials · <b>PO</b> purchase order · <b>GRN</b> goods receipt · <b>IQC</b> incoming quality check · <b>Lead time</b> (in this pack) days from PO approval to gate entry · <b>P90</b> the value 90% of cases are at or below · <b>ETA</b> expected arrival date.</p>
+
+<h3 style="margin:34px 0 12px">The tables: every file and column</h3>
+<details><summary>sales_orders.csv · sales_order_lines.csv <span>132 orders · 281 lines</span></summary><div class="in"><table>
+<tr><td><code>sales_orders</code></td><td>so_id, customer_id, created_at, due_date, salesperson_id, status</td></tr>
+<tr><td><code>sales_order_lines</code></td><td>so_line_id, so_id, fg_code, qty, unit_price</td></tr></table></div></details>
+<details><summary>production_plan.csv · production_actuals.csv <span>825 plan lines · 325 builds</span></summary><div class="in"><table>
+<tr><td><code>production_plan</code></td><td>plan_line_id, plan_version, plan_status (final / draft), build_date, so_id, fg_code, planned_qty</td></tr>
+<tr><td><code>production_actuals</code></td><td>build_date, so_id, fg_code, built_qty (up to 14 Dec)</td></tr></table></div></details>
+<details><summary>products.csv · bom.csv <span>90 products · 285 BOM lines</span></summary><div class="in"><table>
+<tr><td><code>products</code></td><td>product_code, name, type (FG / RM), category, uom</td></tr>
+<tr><td><code>bom</code></td><td>fg_code, rm_code, qty_per_fg, bom_version, bom_status (approved / pending)</td></tr></table></div></details>
+<details><summary>purchase_orders.csv · purchase_order_lines.csv <span>1,558 POs · 2,164 lines</span></summary><div class="in"><table>
+<tr><td><code>purchase_orders</code></td><td>po_id, vendor_id, buyer_id, so_id, created_at, approved_at (empty = not approved), currency, status</td></tr>
+<tr><td><code>purchase_order_lines</code></td><td>po_line_id, po_id, rm_code, qty, unit_price, promised_date, qty_received</td></tr></table></div></details>
+<details><summary>receipts.csv · quality_checks.csv <span>2,205 deliveries · 2,181 checks</span></summary><div class="in"><table>
+<tr><td><code>receipts</code></td><td>receipt_id, po_line_id, gate_date (may be empty), grn_date, qty</td></tr>
+<tr><td><code>quality_checks</code></td><td>receipt_id, checked_at, qty_passed, qty_rejected, checked_by</td></tr></table></div></details>
+<details><summary>inventory_snapshots.csv <span>14,512 rows · Mondays + 15 Dec</span></summary><div class="in"><table>
+<tr><td><code>inventory_snapshots</code></td><td>snapshot_date, rm_code, so_id (stock held for that order; empty = free stock), qty_usable</td></tr></table></div></details>
+<details><summary>customers.csv · vendors.csv · people.csv <span>7 · 32 · 18</span></summary><div class="in"><table>
+<tr><td><code>customers</code></td><td>customer_id, name, segment</td></tr>
+<tr><td><code>vendors</code></td><td>vendor_id, name, country, lane (Domestic / Import)</td></tr>
+<tr><td><code>people</code></td><td>person_id, name, department, role</td></tr></table></div></details>
+<p style="color:var(--muted);font-size:14px">CSV, UTF-8, with headers. Dates <code>YYYY-MM-DD</code>, times in India time. <code>unit_price</code> is always in rupees before tax; <code>currency</code> only shows how the supplier bills. The data is messy on purpose: expect gaps, duplicates and dates that disagree.</p>
+</div></section>
+
+<!-- 4 -->
+<section id="build"><div class="wrap">
+<span class="num">04 · WHAT TO BUILD</span>
+<h2>Five parts</h2>
+<p class="sub">Use any language and any graph store (Neo4j, Kùzu, NetworkX, RDF, Postgres). Pick one and tell us why.</p>
+<div class="grid g2">
+<div class="card"><div class="ic">1</div><h3>The ontology</h3><p>Classes, relations and properties for this factory. As small as it can be while still answering real questions. Say what you left out and why.</p></div>
+<div class="card"><div class="ic">2</div><h3>The knowledge graph</h3><p>All three sources in one graph. Every fact keeps its <b>source</b> (file and row, book and page, message and line). When sources disagree, keep both and mark the conflict.</p></div>
+<div class="card"><div class="ic">3</div><h3>The tools</h3><p>The functions the LLM calls. Small, sharp and fast: one clear job each, clear names, return only what is needed, with sources. Five excellent tools beat thirty vague ones.</p></div>
+<div class="card"><div class="ic">4</div><h3>Two commands</h3><p><code>ingest.py &lt;folder&gt;</code> learns a folder of new files (more messages, a new document, or CSVs in the same columns with new rows) <b>without a full rebuild</b>.<br><code>ask.py "question"</code> prints JSON: <code>answer</code>, <code>sources</code>, <code>tool_calls</code>, <code>seconds</code>, <code>tokens</code>.</p></div>
+</div>
+<div class="card" style="margin-top:16px"><div class="ic">5</div><h3>Your own evals</h3><p>At least <b>30 test questions</b> with expected answers, across the question types below. Score correct / partial / wrong / “don't know”, time and tool calls. Compare with a <b>baseline</b>: the same small model with plain text search, no graph. Show where the graph helps, where it doesn't, and your failures.</p></div>
+
+<div class="card" style="margin-top:16px"><h3>How we will run it</h3><p>Python 3.11+. One setup command (<code>pip install -r requirements.txt</code> or <code>docker compose up</code>; Docker services such as Neo4j are fine). We set four environment variables: <code>OLLAMA_HOST</code>, <code>OLLAMA_API_KEY</code>, <code>DESTILA_MODEL</code> (the model tag) and <code>DESTILA_DATA</code> (path to a <code>data/</code> folder like yours). Then we call <code>ask.py</code> once per question.</p></div>
+<div class="dark" style="margin-top:22px">
+<span class="eyebrow">The model rule</span>
+<h3 style="font-size:24px;margin:8px 0 10px">Build with anything. Answer with a small model.</h3>
+<div class="grid g2">
+<p>Use any model you like to <b style="color:#fff">build</b> the graph. Only the <b style="color:#fff">answering</b> in <code style="background:#2a2a2a;color:#eee">ask.py</code> must work with a small model, set by an environment variable.</p>
+<p>We run your <code style="background:#2a2a2a;color:#eee">ask.py</code> with <b style="color:#fff">deepseek-v4.1-flash</b> and, as a second check, <b style="color:#fff">gemma4</b>, both on <a href="https://ollama.com/search?c=cloud" style="color:#F2C4A6">Ollama Cloud</a>. Its free tier should be enough. Same model for everyone: the difference is your graph and tools. The team will confirm the exact model tags when they send this pack.</p>
+</div>
+</div>
+</div></section>
+
+<!-- 5 -->
+<section id="samples"><div class="wrap">
+<span class="num">05 · SAMPLE QUESTIONS</span>
+<h2>12 real questions, with true answers</h2>
+<p class="sub">We will ask about <b>40 new questions</b> of the same kinds (not these 12). The answers below are true in your data. Good answers are correct, short and cite sources.</p>
+<div class="chips" id="chips">
+<button class="on" data-t="all">All</button><button data-t="book">From the books</button><button data-t="lookup">Lookup</button><button data-t="hop">Multi-hop</button><button data-t="count">Counting &amp; time</button><button data-t="msg">Messages &amp; conflicts</button><button data-t="judge">Judgment</button>
+</div>
+<div id="qs">
+<div class="q" data-t="book"><div class="no">01</div><div class="qq">What is lead time, and why does it matter for planning?</div><div class="aa">The time from placing an order until the item is ready to use. Longer or more variable lead times force earlier ordering or more safety stock.</div><div class="src">Source: Walden, with chapter and page</div></div>
+<div class="q" data-t="lookup"><div class="no">02</div><div class="qq">Who is the buyer on PO-5054, and which supplier is it with?</div><div class="aa">Rohan Mehta (Procurement); Sunrise Glass Works.</div><div class="src">Sources: purchase_orders, people, vendors</div></div>
+<div class="q" data-t="hop"><div class="no">03</div><div class="qq">Which finished goods on SO-179 are waiting on parts from an import supplier?</div><div class="aa">Chimney 90cm BLDC Silver (600 pcs, builds 18 and 26 Dec): its BLDC motor is on PO-4981 with Pearl River Motor Works (China), not yet received. Their 9 Dec email gives an ETA (expected arrival) of 27 Dec, after both builds.</div><div class="src">Sources: sales_order_lines, production_plan, bom, purchase_order_lines, vendors, messages</div></div>
+<div class="q" data-t="count"><div class="no">04</div><div class="qq">How many POs approved in November have received nothing so far?</div><div class="aa">56, with the list of PO ids.</div><div class="src">Sources: purchase_orders, purchase_order_lines</div></div>
+<div class="q" data-t="count"><div class="no">05</div><div class="qq">What was Sunrise Glass Works' median days from PO approval to gate entry, for deliveries in October and November?</div><div class="aa">19 days, over 45 deliveries.</div><div class="src">Sources: purchase_orders, purchase_order_lines, receipts</div></div>
+<div class="q" data-t="msg"><div class="no">06</div><div class="qq">Has the supplier for PO-5054 said anything about dispatch?</div><div class="aa">Yes: on 12 Dec (Saturday) Sunrise wrote “kal tak bhej denge” (we will send by tomorrow), i.e. 13 Dec. The receipts table has no gate entry or GRN for it yet.</div><div class="src">Sources: the Sunrise Glass chat, receipts</div></div>
+<div class="q" data-t="msg"><div class="no">07</div><div class="qq">Is the toughened glass for SO-179 in stock?</div><div class="aa">The sources disagree. The latest stock snapshot (15 Dec) shows none and there is no GRN, but the stores chat on 14 Dec says 600 pieces arrived and passed quality, with GRN due 15 Dec. Show both; the tables are probably a day behind.</div><div class="src">Sources: inventory_snapshots, receipts, the stores chat</div></div>
+<div class="q" data-t="msg"><div class="no">08</div><div class="qq">Rohan is on leave this week. Who should follow up on his open POs?</div><div class="aa">Arjun Bhatia for his domestic suppliers, Kavya Nair for import queries (Manish Gupta's email, 11 Dec), plus the list of Rohan's open POs.</div><div class="src">Sources: the leave email, people, purchase_orders</div></div>
+<div class="q" data-t="book"><div class="no">09</div><div class="qq">Among suppliers with at least 10 deliveries in October and November, which has the most variable lead time (P90 minus median), and what do the books suggest doing about it?</div><div class="aa">The supplier with the widest spread (P90 minus median), with its numbers, plus the book's advice (safety stock, a second source, closer follow-up), each cited.</div><div class="src">Sources: tables + knowledge</div></div>
+<div class="q" data-t="hop"><div class="no">10</div><div class="qq">Why can't we build Induction Cooker 2100W for SO-169 on 24 Dec?</div><div class="aa">Its glass top is on PO-5173 (Eastline Glass, import), created 4 Nov and still not approved. Eastline's 13 Dec email says production starts only after approval: about 25 days, plus shipping.</div><div class="src">Sources: production_plan, bom, purchase_orders, the Eastline email</div></div>
+<div class="q" data-t="judge"><div class="no">11</div><div class="qq">What is Pearl River's production capacity for BLDC motors?</div><div class="aa">“I don't know: the data has no supplier capacity.” Then the closest facts it does have.</div><div class="src">Guessing here loses points</div></div>
+<div class="q" data-t="judge"><div class="no">12</div><div class="qq">In the draft January plan, which part, PO and owner block the most value?</div><div class="aa">The part, PO and owner blocking the most January value (name all if tied), with the reason and sources. A great answer also notes that the 11 Dec planning meeting rejected this draft.</div><div class="src">Sources: production_plan, bom, stock, POs, people</div></div>
+</div>
+</div></section>
+
+<!-- 6 -->
+<section id="judge"><div class="wrap">
+<span class="num">06 · HOW WE JUDGE</span>
+<h2>100 points, in seven parts</h2>
+<p class="sub">We run your <code>ask.py</code> on our 40 new questions with both small models, then read everything else.</p>
+<div class="card">
+<div class="score"><div><b>Correct answers</b><small>On our hidden questions. Correct and sourced; “I don't know” when it should</small></div><div class="bar"><i style="width:100%"></i></div><div class="pts">30</div></div>
+<div class="score"><div><b>Ontology design</b><small>Small, clear, fits the domain; good reasons for what is in and out</small></div><div class="bar"><i style="width:66.6%"></i></div><div class="pts">20</div></div>
+<div class="score"><div><b>Speed and efficiency</b><small>Time per answer, tool calls, tokens. Same model for all, so this measures your design</small></div><div class="bar"><i style="width:33.3%"></i></div><div class="pts">10</div></div>
+<div class="score"><div><b>Linking the sources</b><small>Books, tables and messages joined; every fact traceable; conflicts kept and shown</small></div><div class="bar"><i style="width:33.3%"></i></div><div class="pts">10</div></div>
+<div class="score"><div><b>Your own evals</b><small>30+ questions, baseline comparison, honest failures</small></div><div class="bar"><i style="width:33.3%"></i></div><div class="pts">10</div></div>
+<div class="score"><div><b>Presentation</b><small>A non-engineer understands what you built and why it works</small></div><div class="bar"><i style="width:33.3%"></i></div><div class="pts">10</div></div>
+<div class="score"><div><b>Code and AI use</b><small>Runs first time; <code>ingest.py</code> adds new files; real AI transcript; caught AI mistakes</small></div><div class="bar"><i style="width:33.3%"></i></div><div class="pts">10</div></div>
+</div>
+</div></section>
+
+<!-- 7 -->
+<section id="submit"><div class="wrap">
+<span class="num">07 · HOW TO SUBMIT</span>
+<h2>One shared folder</h2>
+<p class="sub">Copy <code>submission_template/</code> from this pack, rename it, put all your work in it, upload it to OneDrive or Google Drive, and share the link back with the Destila team.</p>
+<div class="grid g2">
+<div>
+<div class="tree"><span class="k">Destila_DataAI_PriyaSharma_20261222/</span>
+├── <span class="k">00_SUBMISSION.txt</span>      <span class="m"># your details + every link</span>
+├── <span class="k">01_presentation.html</span>   <span class="m"># your presentation, your way</span>
+├── <span class="k">02_video.mp4</span>           <span class="m"># 5 min max (or a link in 00)</span>
+├── <span class="k">03_evals/</span>              <span class="m"># eval_results.csv + your notes</span>
+├── <span class="k">04_AI_USAGE.md</span>         <span class="m"># tools, key prompts, AI mistakes</span>
+├── <span class="k">05_ai_transcripts/</span>     <span class="m"># raw exports of your AI chats</span>
+└── <span class="k">06_code.zip</span>            <span class="m"># all the code you wrote</span></div>
+</div>
+<div class="grid" style="gap:12px">
+<div class="card"><h3>Naming</h3><p>Folder: <code>Destila_DataAI_FirstnameLastname_YYYYMMDD</code><br>GitHub repo: <code>destila-dataai-firstname-lastname</code><br>Date = the day you submit.</p></div>
+<div class="card"><h3>Sharing</h3><p>Share the folder as “anyone with the link can view”, and send the link to the Destila team member in touch with you, within 7 days of receiving this pack.</p></div>
+</div>
+</div>
+<div class="card" style="margin-top:16px"><h3>The repo must have</h3><p>A short setup section with <b>one command</b> to install and build · <code>ingest.py</code> and <code>ask.py</code> · the model set by an environment variable · your graph export or a script that rebuilds it.</p></div>
+<div class="card" style="margin-top:16px"><h3>The video (5 minutes max)</h3><p>Walk us through your presentation, then ask your system three questions live.</p></div>
+</div></section>
+
+<!-- 8 -->
+<section id="rules"><div class="wrap">
+<span class="num">08 · RULES</span>
+<h2>The fine print, short</h2>
+<div class="grid g2">
+<div class="card"><h3>AI tools are expected</h3><p>We judge how well you use them, not whether you did. Hiding AI use is a reason to reject.</p></div>
+<div class="card"><h3>Time</h3><p>7 calendar days from receiving this pack. Plan for about 2 days of focused work. A small graph that answers well beats a huge one that answers badly.</p></div>
+<div class="card"><h3>Costs</h3><p>You should not need to pay for anything. Ollama Cloud's free tier should be enough for this task.</p></div>
+<div class="card"><h3>Data</h3><p>Do not publish the factory data or messages: keep <code>data/</code> out of your repo (add it to <code>.gitignore</code>) and delete it after the process. The knowledge files are openly licensed: keep their credits if you reuse them.</p></div>
+<div class="card"><h3>Your work</h3><p>You keep the rights to your code. We use your submission to assess you and will not use your code without your permission. We may already have, or later build, similar ideas on our own.</p></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">Destila · Data &amp; AI Engineer take-home · December 2026. Good luck: we are excited to see how you think.</div></footer>
+
+<script>
+document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#chips button').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('#qs .q').forEach(q=>q.style.display=(b.dataset.t==='all'||q.dataset.t===b.dataset.t)?'':'none');
+});
+const links=[...document.querySelectorAll('nav.top a')];
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
